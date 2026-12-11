@@ -1,0 +1,20 @@
+{
+  "name": "udanayogainspanish",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3245",
+    "build": "next build",
+    "start": "next start -p 3245"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

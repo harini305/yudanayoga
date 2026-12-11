@@ -1,0 +1,87 @@
+{
+  "source": "https://udanayogainspanish.com/fechas-y-tarifas/ (captured 11 Dec 2026, verbatim values, original spelling kept in notes)",
+  "currency": "USD",
+  "programmes": [
+    {
+      "id": "skyflow-50-day",
+      "name": "TTC 50 H / 6 Días",
+      "style": "Sky Flow Yoga",
+      "dates": ["14 – 19 Marzo 2027", "20 – 25 Junío 2027", "17 – 22 Octubre 2027"],
+      "includes": "Curso, almuerzo y snacks durante las clases. No acomodación.",
+      "prices": { "sin_alojamiento": 750 }
+    },
+    {
+      "id": "skyflow-50-stay",
+      "name": "TTC 50 H / 6 Noches - 7 Días",
+      "style": "Sky Flow Yoga",
+      "dates": ["14 – 19 Marzo 2027", "20 – 25 Junío 2027", "17 – 22 Octubre 2027"],
+      "includes": "Alojamiento, Curso, desayuno, almuerzo y snacks durante las clases, Alojamiento, transporte diario a la escuela.",
+      "prices": { "individual": 1400, "doble_privada_2pax": 2350 }
+    },
+    {
+      "id": "ttc-100",
+      "name": "TTC 100H / 12 Noches - 13 Días",
+      "style": "Hatha Vinyasa",
+      "dates": ["2 – 14 Abril 2027", "3 – 15 Julio 2027"],
+      "includes": "Alojamiento, Curso, desayuno almuerzo, cena y snacks durante las clases.",
+      "prices": { "individual": 1950, "doble_privada_2pax": 3750, "compartida": null },
+      "notes": "Habitació Compartida / 1 Pax: No disponible"
+    },
+    {
+      "id": "ttc-200",
+      "name": "TTC 200 H / 25 Noches - 26 Días",
+      "style": "Hatha Vinyasa",
+      "dates": ["2 – 27 Abril 2027", "3 - 28 Julio 2027"],
+      "includes": "Alojamiento, Curso, desayuno, almuerzo, cena y snacks durante las clases.",
+      "prices": { "individual": 2900, "compartida": 2650, "doble_privada_2pax": 5200 }
+    },
+    {
+      "id": "ttc-200-sound",
+      "name": "TTC 200H + Baño de Sonido · 28 Noches / 29 Días",
+      "style": "Hatha Vinyasa",
+      "dates": ["2 – 30 Abril 2027", "3 – 31 Julio 2027"],
+      "includes": "Alojamiento, Curso, desayuno almuerzo, cena y snacks durante las clases.",
+      "prices": { "individual": 3650, "compartida": 3500, "doble_privada_2pax": 7100 }
+    },
+    {
+      "id": "ttc-300",
+      "name": "TTC 300H / 28 Noches - 29 Días",
+      "style": "Hatha Vinyasa",
+      "dates": ["1 – 29 Noviembre 2027"],
+      "includes": "Alojamiento, Curso, desayuno, almuerzo, cena y snacks durante las clases.",
+      "prices": { "individual": 3650, "compartida": 3500, "doble_privada_2pax": 6950 }
+    },
+    {
+      "id": "ttc-300-sound",
+      "name": "TTC 300H + Baño de Sonido · 31 Noches / 32 Días",
+      "style": "Hatha Vinyasa",
+      "dates": ["1 Noviembre – 2 Diciembre 2027"],
+      "includes": "Alojamiento, Curso, desayuno almuerzo, cena y snacks durante las clases.",
+      "prices": { "individual": 4500, "compartida": 4350, "doble_privada_2pax": 8900 }
+    },
+    {
+      "id": "sound-healing",
+      "name": "Baño de Sonido / 3 Noches / 4 Días",
+      "style": "Sound Healing",
+      "dates": ["27 – 30 Abril 2027", "28 – 31 Julio 2027", "29 Noviembre – 2 Diciembre 2027"],
+      "includes": "Alojamiento, Curso, desayuno, almuerzo, cena y snacks durante las clases.",
+      "prices": { "individual": 850, "compartida": 800, "doble_privada_2pax": 1600 }
+    }
+  ],
+  "payment_terms": {
+    "deposit": "Se requiere un depósito de 400 USD para reservar tu plaza.",
+    "deposit_window": "Debes realizar el depósito dentro de los 5 días habiles posteriores a la recepción de la confirmación de Udana Yoga en Español.",
+    "method": "Transferencia bancaria, con un suplemento del 3 %",
+    "balance": "El pago total del curso debe realizarse como máximo 45 días antes del inicio del mismo POR TRANSFERENCIA BANCARIA con un suplemento del 3% gastos.",
+    "refund": [
+      "El depósito no es reembolsable en caso de cancelación.",
+      "Si el estudiante cancela el curso 60 dias antes de su comienzo por cualquier causa que sea tendrá que abonar el 50% del curso para gastos de logistica, y el resto 50% si la anulación es justificada con documentación podrá acudir a otro curso dentro del año.",
+      "En caso de que el curso programado se cancele por razones ajenas a nuestra voluntad, te garantizamos un reembolso del 100% del monto abonado por el curso.",
+      "En caso de desastre natural no es reembolsable."
+    ],
+    "certification": "El certificado será otorgado únicamente una vez que se cumplan los siguientes requisitos: asistencia a todas las clases, superación del examen escrito y práctica. En caso de no cumplir con estos requisitos, se entregará un certificado de asistencia en lugar del certificado de completación.",
+    "abandonment": "Los estudiantes que abandonen el curso deben devolver todo el material proporcionado al inicio del mismo.",
+    "medical": "Cada estudiante es responsable de su propia atención médica y salud. Aunque la atención médica en la escuela es limitada, se puede acudir a un centro hospitalario en caso de ser necesario.",
+    "incidents": "La escuela no se hace responsable de accidentes, enfermedades, lesiones o robos ocurridos durante el curso."
+  }
+}

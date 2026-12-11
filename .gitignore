@@ -1,0 +1,10 @@
+node_modules
+.next
+.vercel
+.env*
+*.log
+
+# audit, build tooling and QA captures stay local (never deployed)
+docs/
+scripts/
+qa-shots/
