@@ -59,11 +59,23 @@ export default function Hero() {
         cleanup();
         i = nextI;
         busy = false;
+        warmNext();
         schedule();
       });
 
-      // warm the next images after first paint
-      const warm = setTimeout(() => hero.slides.slice(1).forEach((s) => { const im = new Image(); im.src = srcFor(s, mobileMq.matches); }), 1200);
+      // fetch only the next slide, and only after the page has loaded (saves requests for short visits)
+      const warmed = new Set();
+      const warmNext = () => {
+        const url = srcFor(hero.slides[(i + 1) % hero.slides.length], mobileMq.matches);
+        if (warmed.has(url)) return;
+        warmed.add(url);
+        const im = new Image();
+        im.src = url;
+      };
+      let warm;
+      const onLoad = () => { warm = setTimeout(warmNext, 800); };
+      if (document.readyState === 'complete') onLoad();
+      else window.addEventListener('load', onLoad, { once: true });
       schedule();
       const onVis = () => !document.hidden && !busy && schedule();
       document.addEventListener('visibilitychange', onVis);
@@ -71,6 +83,7 @@ export default function Hero() {
         alive = false;
         clearTimeout(timer);
         clearTimeout(warm);
+        window.removeEventListener('load', onLoad);
         document.removeEventListener('visibilitychange', onVis);
       };
     },

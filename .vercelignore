@@ -1,0 +1,8 @@
+# local-only: audit, originals, tooling, QA captures, secrets
+docs/
+scripts/
+qa-shots/
+design-backups/
+.env*
+.vercel
+*.log

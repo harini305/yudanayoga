@@ -8,3 +8,5 @@ node_modules
 docs/
 scripts/
 qa-shots/
+design-backups/
+data/image-sizes.json
