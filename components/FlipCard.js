@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 // 3D flip: hover on fine pointers, tap on touch, Enter/Space or focus on keyboard.
 // Both faces share one box, so nothing jumps. Reduced motion = opacity swap (CSS).
-export default function FlipCard({ className = '', front, back, label }) {
+export default function FlipCard({ className = '', front, back, label, reveal = false }) {
   const [flipped, setFlipped] = useState(false);
 
   const onClick = (e) => {
@@ -13,13 +13,13 @@ export default function FlipCard({ className = '', front, back, label }) {
   };
 
   return (
-    <div className={`flip ${className}${flipped ? ' is-flipped' : ''}`} onClick={onClick}>
+    <div className={`flip ${className}${flipped ? ' is-flipped' : ''}`} onClick={onClick} data-reveal={reveal || undefined}>
       <div className="flip__inner">
         <div
           className="flip__face flip__front"
           tabIndex={0}
           role="button"
-          aria-label={`${label}: ver detalles`}
+          aria-label={`${label}: show details`}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();

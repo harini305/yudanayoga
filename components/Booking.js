@@ -15,12 +15,12 @@ export function BookingProvider({ children }) {
 
   const book = useCallback((next) => {
     setSel((s) => ({ ...s, ...next }));
-    go('contacto');
+    go('contact');
   }, []);
 
   const showFees = useCallback((feeId) => {
     setHighlight(feeId);
-    go('fechas');
+    go('dates');
   }, []);
 
   return <Ctx.Provider value={{ sel, setSel, book, highlight, setHighlight, showFees }}>{children}</Ctx.Provider>;

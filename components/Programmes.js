@@ -79,11 +79,11 @@ export default function Programmes() {
   };
 
   return (
-    <section id="formaciones" className="sec dark prog fit" aria-labelledby="formaciones-h">
+    <section id="trainings" className="sec dark prog fit" aria-labelledby="trainings-h">
       <div className="wrap prog__wrap">
-        <div className="prog__head" data-reveal>
-          <h2 id="formaciones-h">Formaciones en <span className="accent">Bali</span></h2>
-          <div className="tabs" role="tablist" aria-label="Formaciones" ref={tabsRef} onKeyDown={onTabKey}>
+        <div className="prog__head">
+          <h2 id="trainings-h" data-split>Trainings in <span className="accent">Bali</span></h2>
+          <div className="tabs" data-reveal role="tablist" aria-label="Trainings" ref={tabsRef} onKeyDown={onTabKey}>
             {programmes.map((x) => (
               <button
                 key={x.id}
@@ -103,7 +103,7 @@ export default function Programmes() {
         </div>
 
         <div className="prog__body">
-          <div className="prog__media" data-clip>
+          <div className="prog__media" data-clip="left">
             <div className="prog__frame" ref={frameRef}>
               <img ref={baseRef} src={programmes[1].img} alt={v.alt} loading="lazy" />
             </div>
@@ -113,12 +113,12 @@ export default function Programmes() {
               className={`drawer${drawer ? ' is-open' : ''}`}
               role="dialog"
               aria-modal="false"
-              aria-label={`Temario: ${v.name}`}
+              aria-label={`Syllabus: ${v.name}`}
               inert={!drawer}
             >
               <div className="drawer__head">
-                <h3>Contenido y temario</h3>
-                <button type="button" className="btn btn--line-light btn--sm" onClick={() => setDrawer(false)}>Cerrar</button>
+                <h3>Content and syllabus</h3>
+                <button type="button" className="btn btn--line-light btn--sm" onClick={() => setDrawer(false)}>Close</button>
               </div>
               <div className="drawer__body">
                 {v.temario.modules.map(([title, items]) => (
@@ -128,9 +128,9 @@ export default function Programmes() {
                   </details>
                 ))}
                 {(p.id === '100' || p.id === '200' || p.id === '300') && (
-                  <p className="drawer__obj"><strong>Objetivo.</strong> {objetivo}</p>
+                  <p className="drawer__obj"><strong>Goal.</strong> {objetivo}</p>
                 )}
-                <h4>¿Qué incluye el curso?</h4>
+                <h4>What does the course include?</h4>
                 <ul className="drawer__inc">{v.temario.includes.map((it) => <li key={it}>{it}</li>)}</ul>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function Programmes() {
                     onClick={() => setSound((s) => ({ ...s, [p.id]: !s[p.id] }))}
                   >
                     <span className="switch__track" aria-hidden="true"><span className="switch__dot" /></span>
-                    + Baño de Sonido
+                    + Sound Bath
                   </button>
                 )}
               </div>
@@ -183,10 +183,10 @@ export default function Programmes() {
 
             <div className="prog__ctas">
               <button type="button" className="btn btn--line-light prog__temario-btn" aria-expanded={drawer} onClick={() => setDrawer((d) => !d)}>
-                Ver temario
+                View syllabus
               </button>
-              <button type="button" className="btn btn--line-light" onClick={() => showFees(v.feeId)}>Fechas y precios</button>
-              <button type="button" className="btn btn--gold" onClick={() => book({ feeId: v.feeId, date: '', room: '' })}>Reservar</button>
+              <button type="button" className="btn btn--line-light" onClick={() => showFees(v.feeId)}>Dates & prices</button>
+              <button type="button" className="btn btn--gold" onClick={() => book({ feeId: v.feeId, date: '', room: '' })}>Book now</button>
             </div>
           </div>
         </div>

@@ -13,7 +13,7 @@ import { BookingProvider } from '@/components/Booking';
 export default function Home() {
   return (
     <BookingProvider>
-      <a className="skip" href="#nosotros">Saltar al contenido</a>
+      <a className="skip" href="#about">Skip to content</a>
       <Header />
       <main>
         <Hero />

@@ -1,87 +1,87 @@
 {
-  "source": "https://udanayogainspanish.com/fechas-y-tarifas/ (captured 11 Dec 2026, verbatim values, original spelling kept in notes)",
+  "source": "https://udanayogainspanish.com/fechas-y-tarifas/ (captured 11 Dec 2026, values unchanged, copy translated to English)",
   "currency": "USD",
   "programmes": [
     {
       "id": "skyflow-50-day",
-      "name": "TTC 50 H / 6 Días",
+      "name": "TTC 50 h / 6 days",
       "style": "Sky Flow Yoga",
-      "dates": ["14 – 19 Marzo 2027", "20 – 25 Junío 2027", "17 – 22 Octubre 2027"],
-      "includes": "Curso, almuerzo y snacks durante las clases. No acomodación.",
+      "dates": ["14 – 19 March 2027", "20 – 25 June 2027", "17 – 22 October 2027"],
+      "includes": "Course, lunch and snacks during classes. Accommodation not included.",
       "prices": { "sin_alojamiento": 750 }
     },
     {
       "id": "skyflow-50-stay",
-      "name": "TTC 50 H / 6 Noches - 7 Días",
+      "name": "TTC 50 h / 6 nights – 7 days",
       "style": "Sky Flow Yoga",
-      "dates": ["14 – 19 Marzo 2027", "20 – 25 Junío 2027", "17 – 22 Octubre 2027"],
-      "includes": "Alojamiento, Curso, desayuno, almuerzo y snacks durante las clases, Alojamiento, transporte diario a la escuela.",
+      "dates": ["14 – 19 March 2027", "20 – 25 June 2027", "17 – 22 October 2027"],
+      "includes": "Accommodation, course, breakfast, lunch and snacks during classes, and daily transport to the school.",
       "prices": { "individual": 1400, "doble_privada_2pax": 2350 }
     },
     {
       "id": "ttc-100",
-      "name": "TTC 100H / 12 Noches - 13 Días",
+      "name": "TTC 100 h / 12 nights – 13 days",
       "style": "Hatha Vinyasa",
-      "dates": ["2 – 14 Abril 2027", "3 – 15 Julio 2027"],
-      "includes": "Alojamiento, Curso, desayuno almuerzo, cena y snacks durante las clases.",
+      "dates": ["2 – 14 April 2027", "3 – 15 July 2027"],
+      "includes": "Accommodation, course, breakfast, lunch, dinner and snacks during classes.",
       "prices": { "individual": 1950, "doble_privada_2pax": 3750, "compartida": null },
-      "notes": "Habitació Compartida / 1 Pax: No disponible"
+      "notes": "Shared room / 1 person: not available"
     },
     {
       "id": "ttc-200",
-      "name": "TTC 200 H / 25 Noches - 26 Días",
+      "name": "TTC 200 h / 25 nights – 26 days",
       "style": "Hatha Vinyasa",
-      "dates": ["2 – 27 Abril 2027", "3 - 28 Julio 2027"],
-      "includes": "Alojamiento, Curso, desayuno, almuerzo, cena y snacks durante las clases.",
+      "dates": ["2 – 27 April 2027", "3 – 28 July 2027"],
+      "includes": "Accommodation, course, breakfast, lunch, dinner and snacks during classes.",
       "prices": { "individual": 2900, "compartida": 2650, "doble_privada_2pax": 5200 }
     },
     {
       "id": "ttc-200-sound",
-      "name": "TTC 200H + Baño de Sonido · 28 Noches / 29 Días",
+      "name": "TTC 200 h + Sound Bath · 28 nights / 29 days",
       "style": "Hatha Vinyasa",
-      "dates": ["2 – 30 Abril 2027", "3 – 31 Julio 2027"],
-      "includes": "Alojamiento, Curso, desayuno almuerzo, cena y snacks durante las clases.",
+      "dates": ["2 – 30 April 2027", "3 – 31 July 2027"],
+      "includes": "Accommodation, course, breakfast, lunch, dinner and snacks during classes.",
       "prices": { "individual": 3650, "compartida": 3500, "doble_privada_2pax": 7100 }
     },
     {
       "id": "ttc-300",
-      "name": "TTC 300H / 28 Noches - 29 Días",
+      "name": "TTC 300 h / 28 nights – 29 days",
       "style": "Hatha Vinyasa",
-      "dates": ["1 – 29 Noviembre 2027"],
-      "includes": "Alojamiento, Curso, desayuno, almuerzo, cena y snacks durante las clases.",
+      "dates": ["1 – 29 November 2027"],
+      "includes": "Accommodation, course, breakfast, lunch, dinner and snacks during classes.",
       "prices": { "individual": 3650, "compartida": 3500, "doble_privada_2pax": 6950 }
     },
     {
       "id": "ttc-300-sound",
-      "name": "TTC 300H + Baño de Sonido · 31 Noches / 32 Días",
+      "name": "TTC 300 h + Sound Bath · 31 nights / 32 days",
       "style": "Hatha Vinyasa",
-      "dates": ["1 Noviembre – 2 Diciembre 2027"],
-      "includes": "Alojamiento, Curso, desayuno almuerzo, cena y snacks durante las clases.",
+      "dates": ["1 November – 2 December 2027"],
+      "includes": "Accommodation, course, breakfast, lunch, dinner and snacks during classes.",
       "prices": { "individual": 4500, "compartida": 4350, "doble_privada_2pax": 8900 }
     },
     {
       "id": "sound-healing",
-      "name": "Baño de Sonido / 3 Noches / 4 Días",
+      "name": "Sound Bath / 3 nights / 4 days",
       "style": "Sound Healing",
-      "dates": ["27 – 30 Abril 2027", "28 – 31 Julio 2027", "29 Noviembre – 2 Diciembre 2027"],
-      "includes": "Alojamiento, Curso, desayuno, almuerzo, cena y snacks durante las clases.",
+      "dates": ["27 – 30 April 2027", "28 – 31 July 2027", "29 November – 2 December 2027"],
+      "includes": "Accommodation, course, breakfast, lunch, dinner and snacks during classes.",
       "prices": { "individual": 850, "compartida": 800, "doble_privada_2pax": 1600 }
     }
   ],
   "payment_terms": {
-    "deposit": "Se requiere un depósito de 400 USD para reservar tu plaza.",
-    "deposit_window": "Debes realizar el depósito dentro de los 5 días habiles posteriores a la recepción de la confirmación de Udana Yoga en Español.",
-    "method": "Transferencia bancaria, con un suplemento del 3 %",
-    "balance": "El pago total del curso debe realizarse como máximo 45 días antes del inicio del mismo POR TRANSFERENCIA BANCARIA con un suplemento del 3% gastos.",
+    "deposit": "A deposit of 400 USD is required to reserve your place.",
+    "deposit_window": "The deposit must be paid within 5 working days of receiving confirmation from Udana Yoga en Español.",
+    "method": "Bank transfer, with a 3% surcharge.",
+    "balance": "The full course fee must be paid no later than 45 days before the course starts, BY BANK TRANSFER, with a 3% surcharge for fees.",
     "refund": [
-      "El depósito no es reembolsable en caso de cancelación.",
-      "Si el estudiante cancela el curso 60 dias antes de su comienzo por cualquier causa que sea tendrá que abonar el 50% del curso para gastos de logistica, y el resto 50% si la anulación es justificada con documentación podrá acudir a otro curso dentro del año.",
-      "En caso de que el curso programado se cancele por razones ajenas a nuestra voluntad, te garantizamos un reembolso del 100% del monto abonado por el curso.",
-      "En caso de desastre natural no es reembolsable."
+      "The deposit is non-refundable in the event of cancellation.",
+      "If a student cancels the course 60 days before it starts, for any reason, they must pay 50% of the course fee for logistics costs; for the remaining 50%, if the cancellation is justified with documentation, they may attend another course within the year.",
+      "If the scheduled course is cancelled for reasons beyond our control, we guarantee a 100% refund of the amount paid for the course.",
+      "Natural disasters are not refundable."
     ],
-    "certification": "El certificado será otorgado únicamente una vez que se cumplan los siguientes requisitos: asistencia a todas las clases, superación del examen escrito y práctica. En caso de no cumplir con estos requisitos, se entregará un certificado de asistencia en lugar del certificado de completación.",
-    "abandonment": "Los estudiantes que abandonen el curso deben devolver todo el material proporcionado al inicio del mismo.",
-    "medical": "Cada estudiante es responsable de su propia atención médica y salud. Aunque la atención médica en la escuela es limitada, se puede acudir a un centro hospitalario en caso de ser necesario.",
-    "incidents": "La escuela no se hace responsable de accidentes, enfermedades, lesiones o robos ocurridos durante el curso."
+    "certification": "The certificate is awarded only once the following requirements are met: attendance at all classes and passing the written and practical exams. If these requirements are not met, a certificate of attendance will be given instead of the certificate of completion.",
+    "abandonment": "Students who leave the course must return all the materials provided at the start.",
+    "medical": "Each student is responsible for their own medical care and health. Medical care at the school is limited, but a hospital can be visited if necessary.",
+    "incidents": "The school is not responsible for accidents, illness, injuries or theft during the course."
   }
 }

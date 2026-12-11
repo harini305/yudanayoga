@@ -5,7 +5,7 @@ import { testimonials, faq } from '@/data/content';
 
 /*
   Testimonial deck. Purpose: one voice at a time, with a tactile way to move on.
-  Drag or swipe the top card past 90px (or press Siguiente / the arrow keys) and it slides off (0.35s power2.in)
+  Drag or swipe the top card past 90px (or press Next / the arrow keys) and it slides off (0.35s power2.in)
   and tucks behind the stack; the cards beneath settle forward via a CSS transform transition (0.45s).
   Reduced motion: instant reorder.
 */
@@ -64,8 +64,8 @@ function Deck() {
         className="deck"
         ref={deck}
         tabIndex={0}
-        aria-roledescription="carrusel"
-        aria-label="Testimonios de alumnos"
+        aria-roledescription="carousel"
+        aria-label="Student testimonials"
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') next(1);
           if (e.key === 'ArrowLeft') prev();
@@ -94,7 +94,7 @@ function Deck() {
               </figcaption>
               {pos === 0 && (
                 <button type="button" className="linkbtn card__more" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-                  {open ? 'Leer menos' : 'Leer más'}
+                  {open ? 'Read less' : 'Read more'}
                 </button>
               )}
             </figure>
@@ -102,8 +102,8 @@ function Deck() {
         })}
       </div>
       <div className="deck__ctrl">
-        <button type="button" className="btn btn--line-light btn--sm" onClick={prev}>Anterior</button>
-        <button type="button" className="btn btn--gold btn--sm" onClick={() => next(1)}>Siguiente</button>
+        <button type="button" className="btn btn--line-light btn--sm" onClick={prev}>Previous</button>
+        <button type="button" className="btn btn--gold btn--sm" onClick={() => next(1)}>Next</button>
       </div>
     </div>
   );
@@ -115,8 +115,8 @@ function Faq() {
   const pick = (i) => { setCat(i); setOpen(0); };
   return (
     <div className="faq">
-      <h2 id="preguntas-h" data-reveal>Contestamos todas tus <span className="accent">dudas</span></h2>
-      <div className="chips" role="tablist" aria-label="Categorías" data-reveal>
+      <h2 id="faq-h" data-split>All your questions, <span className="accent">answered</span></h2>
+      <div className="chips" role="tablist" aria-label="Categories" data-reveal>
         {faq.map((c, i) => (
           <button key={c.category} type="button" role="tab" aria-selected={cat === i} className={`chip chip--dark${cat === i ? ' is-active' : ''}`} onClick={() => pick(i)}>
             {c.category}
@@ -139,7 +139,7 @@ function Faq() {
         ))}
       </div>
       <p className="faq__more" data-reveal>
-        Si necesitas una mayor aclaración o solventar cualquier otra pregunta <a href="#contacto">escríbenos</a>.
+        If you need more detail or have any other question, <a href="#contact">write to us</a>.
       </p>
     </div>
   );
@@ -147,13 +147,13 @@ function Faq() {
 
 export default function Voices() {
   return (
-    <section id="preguntas" className="sec dark voices fit" aria-labelledby="preguntas-h">
+    <section id="faq" className="sec dark voices fit" aria-labelledby="faq-h">
       <div className="wrap voices__grid">
         <div className="voices__left">
-          <div className="voices__photo almond" data-clip>
-            <img src="/img/deck.webp" alt="Grupo de alumnos vestidos de blanco en la shala" loading="lazy" />
+          <div className="voices__photo almond" data-clip="up">
+            <img src="/img/deck.webp" alt="Group of students dressed in white in the shala" loading="lazy" />
           </div>
-          <h3 className="voices__h" data-reveal>Testimonios de alumnos</h3>
+          <h3 className="voices__h" data-split>Student testimonials</h3>
           <Deck />
         </div>
         <Faq />

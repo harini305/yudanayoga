@@ -10,7 +10,7 @@ import { THREAD_PATH } from '@/lib/thread';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const roomLabel = (id) => (id === 'sin_alojamiento' ? 'Sin alojamiento' : rooms.find((r) => r.id === id)?.label || '');
+const roomLabel = (id) => (id === 'sin_alojamiento' ? 'No accommodation' : rooms.find((r) => r.id === id)?.label || '');
 const progLabel = (id) => (feeNames[id] ? `${feeNames[id][0]} (${feeNames[id][1]})` : '');
 
 export default function Contact() {
@@ -46,7 +46,7 @@ export default function Contact() {
   const dateOpts = prog ? prog.dates : [];
   const roomOpts = prog
     ? prog.prices.sin_alojamiento
-      ? [{ id: 'sin_alojamiento', label: 'Sin alojamiento' }]
+      ? [{ id: 'sin_alojamiento', label: 'No accommodation' }]
       : rooms.filter((r) => prog.prices[r.id])
     : rooms;
 
@@ -62,8 +62,8 @@ export default function Contact() {
 
   const validate = () => {
     const e = {};
-    if (!f.name.trim()) e.name = 'Escribe tu nombre.';
-    if (!/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'Escribe un correo electrónico válido.';
+    if (!f.name.trim()) e.name = 'Please enter your name.';
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'Please enter a valid email address.';
     setErr(e);
     if (Object.keys(e).length) root.current.querySelector(`#c-${Object.keys(e)[0]}`)?.focus();
     return !Object.keys(e).length;
@@ -71,23 +71,23 @@ export default function Contact() {
 
   const body = () =>
     [
-      `Hola, soy ${f.name}.`,
-      f.feeId && `Me interesa: ${progLabel(f.feeId)}`,
-      f.date && `Fechas: ${f.date}`,
-      f.room && `Habitación: ${roomLabel(f.room)}`,
+      `Hello, I am ${f.name}.`,
+      f.feeId && `I am interested in: ${progLabel(f.feeId)}`,
+      f.date && `Dates: ${f.date}`,
+      f.room && `Room: ${roomLabel(f.room)}`,
       f.msg && `\n${f.msg}`,
-      `\nMi correo: ${f.email}`,
+      `\nMy email: ${f.email}`,
     ].filter(Boolean).join('\n');
 
   const sendWa = () => validate() && window.open(`${contacts.wa}?text=${encodeURIComponent(body())}`, '_blank', 'noopener');
   const sendMail = () => {
     if (!validate()) return;
-    const subject = `Reserva / información${f.feeId ? `: ${feeNames[f.feeId][0]}` : ''}`;
+    const subject = `Booking / information${f.feeId ? `: ${feeNames[f.feeId][0]}` : ''}`;
     window.location.href = `mailto:${contacts.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body())}`;
   };
 
   return (
-    <section id="contacto" className="sec contact" ref={root} aria-labelledby="contacto-h">
+    <section id="contact" className="sec contact" ref={root} aria-labelledby="contact-h">
       <div className="contact__thread" aria-hidden="true">
         <span className="contact__rule" />
         <svg viewBox="0 0 434 270" width="58" height="36">
@@ -97,8 +97,8 @@ export default function Contact() {
       </div>
       <div className="wrap contact__grid">
         <aside className="contact__panel">
-          <h2 id="contacto-h" data-reveal>Reserva tu <span className="accent">plaza</span></h2>
-          <p className="lead" data-reveal>¡Si tienes alguna pregunta no dudes en escribirnos! Reserva ya tu plaza o contáctanos.</p>
+          <h2 id="contact-h" data-split>Book your <span className="accent">place</span></h2>
+          <p className="lead" data-split="p">If you have any questions, don’t hesitate to write to us! Book your place now or get in touch.</p>
           <ul className="clist" data-reveal>
             <li>
               <a href={contacts.wa} target="_blank" rel="noopener noreferrer">
@@ -120,60 +120,60 @@ export default function Contact() {
               ))}
             </li>
           </ul>
-          <div className="contact__photo" data-clip>
-            <img src="/img/contact.webp" alt="Shala con cortinas blancas y tejado de paja entre la jungla" loading="lazy" />
+          <div className="contact__photo" data-clip="right">
+            <img src="/img/contact.webp" alt="Shala with white curtains and a thatched roof in the jungle" loading="lazy" />
           </div>
         </aside>
 
         <form className="cform" noValidate onSubmit={(e) => { e.preventDefault(); sendWa(); }} data-reveal>
           <div className="cform__row">
             <label className="field">
-              <span>Nombre</span>
+              <span>Name</span>
               <input id="c-name" name="name" autoComplete="name" value={f.name} onChange={set('name')} aria-invalid={!!err.name} aria-describedby={err.name ? 'e-name' : undefined} />
               {err.name && <small id="e-name" className="field__err">{err.name}</small>}
             </label>
             <label className="field">
-              <span>Correo electrónico</span>
+              <span>Email</span>
               <input id="c-email" name="email" type="email" autoComplete="email" inputMode="email" value={f.email} onChange={set('email')} aria-invalid={!!err.email} aria-describedby={err.email ? 'e-email' : undefined} />
               {err.email && <small id="e-email" className="field__err">{err.email}</small>}
             </label>
           </div>
           <label className="field">
-            <span>Formación</span>
-            <select name="programa" value={f.feeId} onChange={set('feeId')}>
-              <option value="">Elige una formación</option>
+            <span>Training</span>
+            <select name="training" value={f.feeId} onChange={set('feeId')}>
+              <option value="">Choose a training</option>
               {fees.programmes.map((p) => <option key={p.id} value={p.id}>{progLabel(p.id)}</option>)}
             </select>
           </label>
           <div className="cform__row">
             <label className="field">
-              <span>Fechas</span>
-              <select name="fechas" value={f.date} onChange={set('date')} disabled={!prog}>
-                <option value="">{prog ? 'Elige las fechas' : 'Primero elige una formación'}</option>
+              <span>Dates</span>
+              <select name="dates" value={f.date} onChange={set('date')} disabled={!prog}>
+                <option value="">{prog ? 'Choose your dates' : 'Choose a training first'}</option>
                 {dateOpts.map((d) => <option key={d} value={d}>{d}</option>)}
               </select>
             </label>
             <label className="field">
-              <span>Habitación</span>
-              <select name="habitacion" value={f.room} onChange={set('room')}>
-                <option value="">Elige una opción</option>
+              <span>Room</span>
+              <select name="room" value={f.room} onChange={set('room')}>
+                <option value="">Choose an option</option>
                 {roomOpts.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
               </select>
             </label>
           </div>
           <label className="field field--grow">
-            <span>Mensaje</span>
-            <textarea name="mensaje" value={f.msg} onChange={set('msg')} />
+            <span>Message</span>
+            <textarea name="message" value={f.msg} onChange={set('msg')} />
           </label>
           <div className="cform__ctas">
             <button type="submit" className="btn btn--wa">
-              <Icon name="whatsapp" size={20} /> Enviar por WhatsApp
+              <Icon name="whatsapp" size={20} /> Send via WhatsApp
             </button>
             <button type="button" className="btn btn--ink" onClick={sendMail}>
-              <Icon name="mail" size={20} /> Enviar por email
+              <Icon name="mail" size={20} /> Send via email
             </button>
           </div>
-          <p className="cform__note">Se abrirá WhatsApp o tu correo con el mensaje preparado.</p>
+          <p className="cform__note">WhatsApp or your email app will open with the message ready to send.</p>
         </form>
       </div>
     </section>

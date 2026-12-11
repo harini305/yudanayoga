@@ -13,7 +13,7 @@ export default function Header() {
     const fo = new IntersectionObserver(([e]) => setHidden(e.isIntersecting), { threshold: 0.01 });
     footer && fo.observe(footer);
 
-    const secs = ['inicio', ...nav.map((n) => n.id), 'contacto'].map((id) => document.getElementById(id)).filter(Boolean);
+    const secs = ['home', ...nav.map((n) => n.id), 'contact'].map((id) => document.getElementById(id)).filter(Boolean);
     const so = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setCurrent(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' }
@@ -35,11 +35,11 @@ export default function Header() {
   return (
     <header className={`header${hidden && !open ? ' is-hidden' : ''}`}>
       <div className="header__inner wrap">
-        <a className="logo" href="#inicio" onClick={close} aria-label="Udana Yoga en Español, volver al inicio">
+        <a className="logo" href="#home" onClick={close} aria-label="Udana Yoga en Español, back to top">
           <img src="/img/logo.webp" alt="" width="480" height="222" />
         </a>
 
-        <nav className="nav" aria-label="Principal">
+        <nav className="nav" aria-label="Main">
           {nav.map((n) => (
             <a key={n.id} href={`#${n.id}`} className={current === n.id ? 'is-current' : undefined} aria-current={current === n.id ? 'true' : undefined}>
               {n.label}
@@ -47,14 +47,14 @@ export default function Header() {
           ))}
         </nav>
 
-        <a className="btn btn--gold header__cta" href="#contacto">Reservar</a>
+        <a className="btn btn--gold header__cta" href="#contact">Book now</a>
 
         <button
           type="button"
           className={`burger${open ? ' is-open' : ''}`}
-          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
-          aria-controls="menu-movil"
+          aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
         >
           <span />
@@ -62,12 +62,12 @@ export default function Header() {
         </button>
       </div>
 
-      <div id="menu-movil" className={`mmenu${open ? ' is-open' : ''}`} hidden={!open}>
-        <nav aria-label="Móvil">
+      <div id="mobile-menu" className={`mmenu${open ? ' is-open' : ''}`} hidden={!open}>
+        <nav aria-label="Mobile">
           {nav.map((n) => (
             <a key={n.id} href={`#${n.id}`} onClick={close}>{n.label}</a>
           ))}
-          <a className="btn btn--gold" href="#contacto" onClick={close}>Reservar</a>
+          <a className="btn btn--gold" href="#contact" onClick={close}>Book now</a>
         </nav>
       </div>
     </header>

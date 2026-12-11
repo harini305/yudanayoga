@@ -79,8 +79,8 @@ export default function Hero() {
 
   const first = hero.slides[0];
   return (
-    <section id="inicio" className="hero" ref={root} aria-label="Inicio">
-      <div className="hero__frame">
+    <section id="home" className="hero" ref={root} aria-label="Home">
+      <div className="hero__frame" data-clip="up">
         <div className="hero__zoom">
           <picture>
             <source className="hero__img-src" media="(max-width: 899px)" srcSet={srcFor(first, true)} />
@@ -92,11 +92,11 @@ export default function Hero() {
 
       <div className="hero__content wrap">
         <div className="hero__text">
-          <h1 className="hero__title" data-reveal>{hero.title}</h1>
-          <p className="hero__lead" data-reveal>{hero.lead}</p>
+          <h1 className="hero__title" data-split>{hero.title}</h1>
+          <p className="hero__lead" data-split="p">{hero.lead}</p>
           <div className="hero__ctas" data-reveal>
-            <a className="btn btn--gold" href="#contacto">Reservar</a>
-            <a className="btn btn--line-light" href="#fechas">Fechas y tarifas</a>
+            <a className="btn btn--gold" href="#contact">Book now</a>
+            <a className="btn btn--line-light" href="#dates">Dates & fees</a>
           </div>
         </div>
         <ul className="pillars" data-reveal>

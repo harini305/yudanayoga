@@ -16,16 +16,16 @@ const josefin = localFont({
 });
 
 export const metadata = {
-  title: 'Udana Yoga en Español · Formación de yoga en Bali en español',
+  title: 'Udana Yoga en Español · Yoga teacher training in Spanish in Bali',
   description:
-    'En Udanayogainspanish, ofrecemos formaciones únicas en Bali, en colaboración con Udana Yoga Academy, una escuela reconocida y respetada internacionalmente. Hatha & Vinyasa 100, 200 y 300 horas, Sky Flow Yoga y Terapia de Sonido.',
+    'At Udanayogainspanish we offer unique trainings in Bali, in collaboration with Udana Yoga Academy, an internationally recognised and respected school. 100, 200 and 300 hour Hatha & Vinyasa, Sky Flow Yoga and Sound Therapy.',
 };
 
 export const viewport = { themeColor: '#FAF5EA' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={`${federo.variable} ${josefin.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${federo.variable} ${josefin.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer__row">
-        <a className="footer__logo" href="#inicio" aria-label="Udana Yoga en Español, volver al inicio">
+        <a className="footer__logo" href="#home" aria-label="Udana Yoga en Español, back to top">
           <img src="/img/logo-light.webp" alt="" width="480" height="222" loading="lazy" />
         </a>
         <p className="footer__line">
