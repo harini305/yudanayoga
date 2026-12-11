@@ -40,6 +40,7 @@ export default function Fees() {
   const [room, setRoom] = useState('individual');
   const [dates, setDates] = useState({});
   const [terms, setTerms] = useState(false);
+  const [incId, setIncId] = useState(null);
   const listRef = useRef(null);
   const t = fees.payment_terms;
 
@@ -64,6 +65,7 @@ export default function Fees() {
         </div>
 
         <div className="fees__body">
+          <div className="ledger-wrap">
           <ul className="ledger" ref={listRef}>
             {fees.programmes.map((pr, i) => {
               const [name, length] = feeNames[pr.id];
@@ -71,7 +73,7 @@ export default function Fees() {
               const price = priceText(pr, room);
               const unavailable = price === 'No disponible';
               return (
-                <li key={pr.id} className={`row${highlight === pr.id ? ' is-hl' : ''}`} data-reveal>
+                <li key={pr.id} className={`row${highlight === pr.id ? ' is-hl' : ''}${incId === pr.id ? ' is-inc' : ''}`} data-reveal onMouseEnter={() => setIncId(pr.id)} onFocus={() => setIncId(pr.id)}>
                   <div className="row__name">
                     <span className="row__title">{name}</span>
                     <span className="row__meta">{pr.style} · {length}</span>
@@ -97,15 +99,25 @@ export default function Fees() {
                     type="button"
                     className="btn btn--ink btn--sm row__cta"
                     disabled={unavailable}
+                    aria-label={chosen ? `Reservar ${name}, ${chosen}` : `Reservar ${name}`}
                     onClick={() => book({ feeId: pr.id, date: chosen || '', room: pr.prices.sin_alojamiento ? 'sin_alojamiento' : room })}
                   >
-                    {chosen ? `Reservar ${chosen.replace(' 2027', '')}` : 'Reservar'}
+                    Reservar
                   </button>
                   <p className="row__inc">Incluye: {pr.includes}</p>
                 </li>
               );
             })}
           </ul>
+          {(() => {
+            const pr = fees.programmes.find((p) => p.id === incId) || fees.programmes[0];
+            return (
+              <p className="ledger__inc" aria-hidden="true">
+                <span key={pr.id} className="ledger__inc-in"><strong>{feeNames[pr.id][0]}</strong> incluye: {pr.includes}</span>
+              </p>
+            );
+          })()}
+          </div>
 
           <FlipCard
             className="terms"

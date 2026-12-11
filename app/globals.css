@@ -310,13 +310,15 @@ html.js-motion main > section:not(.is-revealed) [data-clip] { clip-path: inset(1
 @keyframes rollIn { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes rollOut { from { transform: none; opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
 .row__cta { justify-self: end; width: 100%; }
-.row__inc {
-  position: absolute; left: 12px; right: 12px; top: calc(100% - 4px); z-index: 3;
-  background: var(--ink); color: var(--ivory); font-size: 14px; padding: 8px 12px; border-radius: var(--radius);
-  opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity 0.25s, transform 0.25s var(--ease);
-}
-.row:hover .row__inc, .row:focus-within .row__inc { opacity: 1; transform: none; }
-.ledger .row:nth-last-child(-n + 2) .row__inc { top: auto; bottom: calc(100% - 4px); }
+.row.is-inc { background: var(--sand); }
+/* inclusions: visually hidden in the row on desktop (read by screen readers), shown in the ledger's status line */
+.row__inc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.ledger-wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.ledger__inc { margin: 0; padding: 9px 12px 0; font-size: 14px; color: var(--muted); line-height: 1.4; min-height: 2.1em; }
+.ledger__inc strong { font-weight: 600; color: var(--ink); }
+.ledger__inc-in { display: inline-block; animation: incIn 0.3s var(--ease) both; }
+@keyframes incIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ledger__inc-in { animation: none; } }
 
 .terms { height: 100%; min-height: 0; }
 .terms .flip__front { background: var(--sand); display: flex; flex-direction: column; cursor: pointer; }
@@ -521,8 +523,16 @@ html.dlg-open { overflow: hidden; }
   .facts li { font-size: 15px; }
   .card { --clamp: 5; }
 }
+@media (min-width: 900px) and (max-width: 1439px) {
+  .row { grid-template-columns: minmax(min-content, 1.2fr) minmax(0, 1.8fr) minmax(88px, auto) 150px; gap: 12px; padding-inline: 8px; }
+  .row__title { line-height: 1.1; }
+  .row__meta { font-size: 12.5px; white-space: nowrap; }
+  .row__dates { gap: 4px 6px; }
+  .chip { min-height: 28px; padding-inline: 10px; font-size: 13px; }
+  .row__cta { font-size: 12.5px; letter-spacing: 0.06em; }
+}
 @media (min-width: 900px) and (max-width: 1200px) {
-  .row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.9fr) minmax(96px, 0.5fr) 128px; gap: 10px; padding-inline: 6px; }
+  .row { grid-template-columns: minmax(min-content, 1.1fr) minmax(0, 1.9fr) minmax(84px, auto) 128px; gap: 10px; padding-inline: 6px; }
   .row__title { font-size: 16.5px; }
   .chip { padding-inline: 9px; font-size: 13px; }
   .row__cta { padding-inline: 10px; font-size: 12.5px; letter-spacing: 0.05em; }
@@ -573,12 +583,13 @@ html.dlg-open { overflow: hidden; }
   .seg { display: flex; position: sticky; top: calc(var(--header-h) + 8px); z-index: 4; }
   .seg__btn { flex: 1; padding-inline: 8px; font-size: 14px; }
   .ledger { grid-template-rows: none; }
-  .row { grid-template-columns: 1fr auto; grid-template-areas: 'name price' 'dates dates' 'cta cta'; padding: 14px 4px; row-gap: 10px; }
+  .row { grid-template-columns: 1fr auto; grid-template-areas: 'name price' 'dates dates' 'inc inc' 'cta cta'; padding: 14px 4px; row-gap: 10px; }
   .row__name { grid-area: name; }
   .row__dates { grid-area: dates; }
   .row__price { grid-area: price; }
   .row__cta { grid-area: cta; }
-  .row__inc { display: none; }
+  .row__inc { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; grid-area: inc; font-size: 13.5px; color: var(--muted); }
+  .ledger__inc { display: none; }
   .terms { height: 420px; }
   .mosaic { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 140px; }
   .tile--0 { grid-column: span 2; grid-row: span 2; }
@@ -596,3 +607,7 @@ html.dlg-open { overflow: hidden; }
 
 /* desktop has the header CTA and the contact section; the float is for touch screens only */
 @media (min-width: 900px) { .wa-float { display: none; } }
+@media (min-width: 900px) and (max-height: 760px) {
+  .row { padding-block: 2px; }
+  .chip { min-height: 26px; }
+}
